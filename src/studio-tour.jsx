@@ -160,6 +160,7 @@ export default function StudioTour({ onClose }) {
 					<div className="tour-card-sender">
 						<b aria-hidden="true">C</b>{ko("CozyClay guide", "CozyClay 가이드", "CozyClay 向导")}
 						<span className="tour-card-count">{`${CHAPTERS[chapterNow].label()} · ${inChapter.indexOf(step) + 1} / ${inChapter.length}`}</span>
+						<button type="button" className="tour-card-close" aria-label={ko("Close guide", "가이드 닫기", "关闭向导")} onClick={start}>×</button>
 					</div>
 					<h3 className="tour-card-title">{step.label()}</h3>
 					{step.demo ? (
@@ -177,7 +178,9 @@ export default function StudioTour({ onClose }) {
 							<footer className="tour-card-foot">
 								<ChapterDots at={chapterNow} />
 								{final ? <button type="button" className="tour-card-button" onClick={start}>{ko("Finish guide", "가이드 끝내기", "结束向导")}</button>
-									: <span className="tour-card-state" data-done={done ? 1 : 0}>{done ? ko("✓ Done", "✓ 완료", "✓ 完成") : ko("Try it in the Studio", "직접 해 보세요", "在 Studio 里试试")}</span>}
+									: isMobileTouch() && !done
+										? <button type="button" className="tour-card-skip" onClick={() => setIndex((current) => Math.min(current + 1, ACTIVE_STEPS.length - 1))}>{ko("Next →", "다음 →", "下一步 →")}</button>
+										: <span className="tour-card-state" data-done={done ? 1 : 0}>{done ? ko("✓ Done", "✓ 완료", "✓ 完成") : ko("Try it in the Studio", "직접 해 보세요", "在 Studio 里试试")}</span>}
 							</footer>
 						</>
 					)}
