@@ -1,5 +1,16 @@
 /* Mobile timeline & landscape phone adaptations. */
 
+@media (max-width: 768px), (pointer: coarse) {
+	.app[data-shell="glass"]:not([data-embed-mode]) {
+		--glass-blur: none;
+		--capsule-blur: none;
+	}
+	.app[data-shell="glass"]:not([data-embed-mode]) :is(.topbar, .studio-left-column, .studio-right-column, .studio-dock-slot, .vp-mode-toolbar, .vp-overlay-rail, .shell-panel-tabs button, .tour-card, .camera-tutorial) {
+		-webkit-backdrop-filter: none !important;
+		backdrop-filter: none !important;
+	}
+}
+
 @media (max-width: 600px) {
 	.app[data-shell="glass"]:not([data-embed-mode]) .v2-sequencer {
 		--tl-track-tree-width: 132px;

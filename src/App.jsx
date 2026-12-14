@@ -4,7 +4,7 @@ import { useShots } from "./domains/shots.js";
 import { useObjects } from "./domains/objects.js";
 import { useScenes } from "./domains/scenes.js";
 import { useUnsavedChangesGuard } from "./domains/project-baseline.js";
-import { useStage } from "./domains/stage.js";
+import { useStage } from "./domains/stage.js"; import { isMobileTouch } from "./mobile-env.js";
 import StudioShell from "./shell/StudioShell.jsx";
 import ViewportToolbar from "./shell/ViewportToolbar.jsx";
 import CompositionGuideButton from "./shell/CompositionGuideButton.jsx";
@@ -4414,13 +4414,13 @@ export default function App() {
 						    back to PCFShadowMap at runtime, minus one console.warn per
 						    frame burst. Same pixels, silent console. */}
 						<Canvas
-							shadows="percentage"
+							shadows={isMobileTouch() ? "soft" : "percentage"}
 							frameloop={renderActive ? "always" : "demand"}
-							dpr={[1, 2]}
+							dpr={isMobileTouch() ? [1, 1.25] : [1, 2]}
 							// Measure the layout box, not the transformed one: stageIn's scale()
 							// at mount used to leave the buffer short of the box in every mode.
 							resize={{ offsetSize: true }}
-							gl={{ preserveDrawingBuffer: true, antialias: true }}
+							gl={{ preserveDrawingBuffer: true, antialias: !isMobileTouch(), powerPreference: "high-performance" }}
 							// A restored context remounts the stage on a fresh renderer (gl-context-recovery.jsx).
 							key={glRecovery.epoch}
 						>
