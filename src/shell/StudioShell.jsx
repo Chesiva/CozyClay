@@ -17,6 +17,7 @@ import "./glass-regions.css";
 import "./agent-glass.css";
 import "./type-scale.css";
 import "./narrow.css";
+import "./mobile-timeline.css";
 
 const DOCK_TAB_KEY = "cozyclay.dock.tab.v1";
 const LEFT_COLLAPSED_KEY = "cozyclay.shell.left-collapsed.v1";
@@ -38,7 +39,7 @@ function readDockTab() {
 }
 
 function readMobileInitialDockCollapsed() {
-	return typeof window !== "undefined" && Boolean(window.matchMedia?.("(max-width: 600px)")?.matches);
+	return typeof window !== "undefined" && Boolean(window.matchMedia?.("(max-width: 600px), (max-width: 920px) and (max-height: 460px)")?.matches);
 }
 
 // #570 floating-glass shell: the viewport fills the window and every region
