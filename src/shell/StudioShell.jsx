@@ -37,6 +37,10 @@ function readDockTab() {
 	}
 }
 
+function readMobileInitialDockCollapsed() {
+	return typeof window !== "undefined" && Boolean(window.matchMedia?.("(max-width: 600px)")?.matches);
+}
+
 // #570 floating-glass shell: the viewport fills the window and every region
 // floats over it. Left: the Outliner. Right: Details over Agent. Bottom, from
 // the left edge to the right column: the dock, switching between Animation
@@ -48,6 +52,7 @@ export default function StudioShell({ viewport, children, ...props }) {
 	// the viewport's overlays follow it because they all hang off that width.
 	const [leftCollapsed, setLeftCollapsed] = useState(readLeftCollapsed);
 	const [narrowPanel, setNarrowPanel] = useState(null);
+	const [dockCollapsed, setDockCollapsed] = useState(readMobileInitialDockCollapsed);
 	// Embeds (playview, playground) keep the Sequencer-only dock.
 	const embedded = Boolean(props["data-embed-mode"]);
 	const shownTab = embedded ? "animation" : dockTab;
@@ -71,19 +76,36 @@ export default function StudioShell({ viewport, children, ...props }) {
 		// A user's tab flip toward nav:thrash (thrash-friction.js).
 		if (next !== dockTab) noteNavSwitch("dock_tab");
 		setDockTab(next);
+		if (dockCollapsed) {
+			setDockCollapsed(false);
+			if (readMobileInitialDockCollapsed()) setNarrowPanel(null);
+		}
 		try {
 			globalThis.localStorage?.setItem(DOCK_TAB_KEY, next);
 		} catch (error) {
 			console.warn(`[cozyclay] could not store ${DOCK_TAB_KEY}`, error);
 		}
 	}
+	function toggleDockCollapsed() {
+		setDockCollapsed((current) => {
+			const next = !current;
+			if (!next && readMobileInitialDockCollapsed()) setNarrowPanel(null);
+			return next;
+		});
+	}
+	function toggleNarrowPanel(panel) {
+		if (agentOpen) toggleAgent();
+		const next = shownPanel === panel ? null : panel;
+		if (next && readMobileInitialDockCollapsed()) setDockCollapsed(true);
+		setNarrowPanel(next);
+	}
 	return (
-		<div {...props} data-shell="glass" data-dock-tab={shownTab} data-left-collapsed={!embedded && leftCollapsed ? "" : undefined} data-narrow-panel={!embedded ? shownPanel : undefined}>
+		<div {...props} data-shell="glass" data-dock-tab={shownTab} data-left-collapsed={!embedded && leftCollapsed ? "" : undefined} data-narrow-panel={!embedded ? shownPanel : undefined} data-dock-collapsed={!embedded && dockCollapsed ? "" : undefined}>
 			<TopBar preferences={<PreferencesSlot />} />
 			{!embedded && <nav className="shell-panel-tabs" aria-label={ko("Studio panels", "스튜디오 패널")}>
 				{[["outliner", ko("Outliner", "아웃라이너")], ["details", ko("Details", "세부 정보")]].map(([panel, label]) => (
 					<button key={panel} type="button" aria-expanded={shownPanel === panel} aria-controls={`shell-${panel}`}
-						onClick={() => { if (agentOpen) toggleAgent(); setNarrowPanel(shownPanel === panel ? null : panel); }}>{label}</button>
+						onClick={() => toggleNarrowPanel(panel)}>{label}</button>
 				))}
 			</nav>}
 			<div className="main">
@@ -132,6 +154,21 @@ export default function StudioShell({ viewport, children, ...props }) {
 						onPointerDown={(event) => beginWorkspaceResize("timeline", event)}
 					/>
 					<BottomDock tab={shownTab} onTabChange={changeDockTab} embedded={embedded} />
+					{!embedded && (
+						<button
+							type="button"
+							className="dock-mobile-toggle"
+							data-testid="dock-mobile-toggle"
+							aria-expanded={!dockCollapsed}
+							aria-label={dockCollapsed ? ko("Expand dock", "도크 펼치기") : ko("Collapse dock", "도크 접기")}
+							title={dockCollapsed ? ko("Expand dock", "도크 펼치기") : ko("Collapse dock", "도크 접기")}
+							onClick={() => toggleDockCollapsed()}
+						>
+							<svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true">
+								<path d={dockCollapsed ? "M3.5 10 8 5.5 12.5 10" : "M3.5 6 8 10.5 12.5 6"} fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" />
+							</svg>
+						</button>
+					)}
 					<div
 						className="workspace-splitter shell-splitter shell-camera-splitter"
 						role="separator"
