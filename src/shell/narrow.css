@@ -88,7 +88,7 @@
 	.app[data-shell="glass"]:not([data-embed-mode]) {
 		--shell-bar-h: 36px;
 		--shell-dock-bottom: calc(var(--shell-gap) + env(safe-area-inset-bottom, 0px));
-		--shell-stage-top: calc(134px + env(safe-area-inset-top, 0px));
+		--shell-stage-top: calc(92px + env(safe-area-inset-top, 0px));
 		--shell-dock: min(320px, 40dvh);
 		--shell-panel-height: min(320px, 42dvh);
 		--shot-pic-w: 0px;
@@ -98,28 +98,32 @@
 		--shell-dock: 48px;
 	}
 	.app[data-shell="glass"]:not([data-embed-mode]) .topbar {
-		top: calc(var(--shell-row-top) + env(safe-area-inset-top, 0px));
+		top: calc(8px + env(safe-area-inset-top, 0px));
+		right: auto;
+		max-width: calc(100vw - 160px);
 	}
 	.app[data-shell="glass"]:not([data-embed-mode]) .v2-topbar {
 		height: var(--shell-bar-h);
-		padding: 0 6px;
+		padding: 0 4px;
 	}
 	.app[data-shell="glass"]:not([data-embed-mode]) .v2-topbar .menubar-trigger {
 		min-height: 32px;
-		padding: 0 10px;
-		font-size: 13px;
+		padding: 0 7px;
+		font-size: 12px;
 	}
 	.app[data-shell="glass"]:not([data-embed-mode]) .shell-panel-tabs {
-		top: calc(50px + env(safe-area-inset-top, 0px));
-		gap: 6px;
+		top: calc(8px + env(safe-area-inset-top, 0px));
+		left: auto;
+		right: var(--shell-gap);
+		gap: 4px;
 	}
 	.app[data-shell="glass"]:not([data-embed-mode]) .shell-panel-tabs button {
 		min-height: 36px;
-		padding: 0 14px;
-		font-size: 13px;
+		padding: 0 11px;
+		font-size: 12px;
 	}
 	.app[data-shell="glass"]:not([data-embed-mode]) .vp-mode-toolbar {
-		top: calc(92px + env(safe-area-inset-top, 0px));
+		top: calc(50px + env(safe-area-inset-top, 0px));
 		left: var(--shell-gap);
 		transform: none;
 		height: 36px;
@@ -158,7 +162,7 @@
 	.app[data-shell="glass"]:not([data-embed-mode]) .vp-shot-preview { display: none; }
 	.app[data-shell="glass"]:not([data-embed-mode]) .bottom-window.v2-dock {
 		box-sizing: border-box;
-		padding-top: 44px;
+		padding-top: 50px;
 		padding-bottom: 80px;
 	}
 	.app[data-shell="glass"][data-dock-collapsed]:not([data-embed-mode]) .bottom-window.v2-dock {
