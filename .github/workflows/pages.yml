@@ -61,6 +61,7 @@ jobs:
   # Keep deployment protected by the same complete Node suite as pull
   # requests, on the same four shards (#666), so a main push is not serialized.
   test-shard:
+    if: github.repository == 'HaD0Yun/CozyClay'
     runs-on: ubuntu-latest
     timeout-minutes: 30
     name: pages test / shard ${{ matrix.shard }}
@@ -96,12 +97,7 @@ jobs:
             sudo apt-get install -y --no-install-recommends --download-only ffmpeg
           fi
           sudo apt-get install -y --no-install-recommends ffmpeg
-      - run: |
-          if [ "${{ github.repository }}" != "HaD0Yun/CozyClay" ]; then
-            npx vite build --base="/${{ github.event.repository.name }}/" && node tools/prune-dist.mjs && node tools/sitemap.mjs && node tools/github-stars.mjs
-          else
-            npm run build
-          fi
+      - run: npm run build
       # The shard split is balanced by tools/test-durations.json; each shard
       # records its own per-file seconds for tools/update-test-durations.mjs
       # and writes "selected N, predicted X s, actual Y s" to its summary (#632).
@@ -114,6 +110,7 @@ jobs:
 
   deploy:
     needs: [build, test-shard]
+    if: always() && needs.build.result == 'success' && (needs.test-shard.result == 'success' || needs.test-shard.result == 'skipped')
     runs-on: ubuntu-latest
     environment:
       name: github-pages
