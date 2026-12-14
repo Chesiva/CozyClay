@@ -38,7 +38,12 @@ jobs:
             package-lock.json
             mcp/package-lock.json
       - run: npm ci
-      - run: npm run build
+      - run: |
+          if [ "${{ github.repository }}" != "HaD0Yun/CozyClay" ]; then
+            npx vite build --base="/${{ github.event.repository.name }}/" && node tools/prune-dist.mjs && node tools/sitemap.mjs && node tools/github-stars.mjs
+          else
+            npm run build
+          fi
         env:
           VITE_POSTHOG_KEY: ${{ secrets.VITE_POSTHOG_KEY }}
           # Optional first-party proxy host (repo variable); empty falls back to us.i.posthog.com.
@@ -91,7 +96,12 @@ jobs:
             sudo apt-get install -y --no-install-recommends --download-only ffmpeg
           fi
           sudo apt-get install -y --no-install-recommends ffmpeg
-      - run: npm run build
+      - run: |
+          if [ "${{ github.repository }}" != "HaD0Yun/CozyClay" ]; then
+            npx vite build --base="/${{ github.event.repository.name }}/" && node tools/prune-dist.mjs && node tools/sitemap.mjs && node tools/github-stars.mjs
+          else
+            npm run build
+          fi
       # The shard split is balanced by tools/test-durations.json; each shard
       # records its own per-file seconds for tools/update-test-durations.mjs
       # and writes "selected N, predicted X s, actual Y s" to its summary (#632).
