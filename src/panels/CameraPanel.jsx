@@ -1,5 +1,6 @@
 import Foldout from "./Foldout.jsx";
 import { ko } from "../locale.js";
+import { isMobileTouch } from "../mobile-env.js";
 import { Field } from "../ui.jsx";
 import { VIDEO_MODEL_PRESETS } from "../model-presets.js";
 import { useBus } from "../app-context.js";
@@ -73,8 +74,12 @@ export default function CameraPanel({ isCameraSelection, shot: sceneShot, moveSe
 							{ko("Discard take", "촬영본 삭제", "放弃此条")}
 						</button>}
 						<p className="inspector-hint">{rail
-							? ko("Move the mouse to aim while the rail plays. Ends at the rail end; Esc discards this recording. Lens and roll stay unchanged.", "레일 재생 중 마우스로 시선을 조작합니다. 레일 끝에서 저장되며 Esc는 녹화를 취소합니다. 렌즈와 롤은 유지됩니다.", "轨道播放时移动鼠标控制朝向。到达轨道末端时保存；Esc 放弃本次录制。镜头和横滚保持不变。")
-							: ko("Enters Look through. Right-drag and WASD record the shot; Stop writes one undo step.", "샷 시점으로 전환됩니다. 오른쪽 드래그·WASD로 촬영하고 정지하면 한 번의 실행 취소로 저장됩니다.")}</p>
+							? (isMobileTouch()
+								? ko("Drag with one finger to aim while the rail plays. Ends at the rail end. Lens and roll stay unchanged.", "레일 재생 중 한 손가락으로 끌어 시선을 조작합니다.", "轨道播放时单指拖动控制朝向。")
+								: ko("Move the mouse to aim while the rail plays. Ends at the rail end; Esc discards this recording. Lens and roll stay unchanged.", "레일 재생 중 마우스로 시선을 조작합니다. 레일 끝에서 저장되며 Esc는 녹화를 취소합니다. 렌즈와 롤은 유지됩니다.", "轨道播放时移动鼠标控制朝向。到达轨道末端时保存；Esc 放弃本次录制。镜头和横滚保持不变。"))
+							: (isMobileTouch()
+								? ko("Enters Look through. Drag with one finger to aim and record the shot; Stop saves editable keys.", "샷 시점으로 전환됩니다. 한 손가락으로 끌어 촬영하고 정지하면 키로 저장됩니다.", "进入镜头视角。单指拖动瞄准并录制；停止后保存为可编辑关键帧。")
+								: ko("Enters Look through. Right-drag and WASD record the shot; Stop writes one undo step.", "샷 시점으로 전환됩니다. 오른쪽 드래그·WASD로 촬영하고 정지하면 한 번의 실행 취소로 저장됩니다."))}</p>
 
 						<h3 className="move-head v2-details-subsection-title">{ko("Optics", "광학")}</h3>
 						<div className="v2-details-grid-2">

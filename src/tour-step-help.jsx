@@ -3,6 +3,7 @@
 // more help once the visitor has been on a step for a while without finishing it (`stuck`): the usual reasons the
 // gesture does not take.
 import { ko } from "./locale.js";
+import { isMobileTouch } from "./mobile-env.js";
 import { WALK_KEYS } from "./camera-tutorial-steps.jsx";
 
 /** How close the shot's end may stay to the take's last frame and count as there (the drag snaps to frames). */
@@ -30,14 +31,18 @@ export const STEP_HELP = {
 			"只有按住右键时按键才有效：先按住右键不松开，再按键。如果光标在输入框里，先点一下 3D 画面。"),
 	},
 	dolly: {
-		stuck: () => ko("Put the pointer over the 3D view and roll the wheel. On a trackpad, slide two fingers up and down.",
-			"커서를 3D 화면 위에 두고 휠을 굴려 보세요. 트랙패드라면 두 손가락으로 위아래로 쓸어 보세요.",
-			"把指针放在 3D 画面上滚动滚轮。触控板用两指上下滑。"),
+		stuck: () => isMobileTouch()
+			? ko("Place two fingers on an empty area of the 3D view and pinch apart or together.", "3D 화면 위에서 두 손가락을 벌리거나 오므려 보세요.", "把两根手指放在 3D 画面空白处捏合或张开。")
+			: ko("Put the pointer over the 3D view and roll the wheel. On a trackpad, slide two fingers up and down.",
+				"커서를 3D 화면 위에 두고 휠을 굴려 보세요. 트랙패드라면 두 손가락으로 위아래로 쓸어 보세요.",
+				"把指针放在 3D 画面上滚动滚轮。触控板用两指上下滑。"),
 	},
 	orbit: {
-		stuck: () => ko("Press the key first and keep it down, then drag with the left button. Dragging without the key moves or selects things instead.",
-			"키를 먼저 누르고 떼지 않은 채 왼쪽 버튼으로 끌어야 합니다. 키 없이 끌면 회전이 아니라 선택이나 이동이 됩니다.",
-			"先按住这个键不松开，再用左键拖动。不按键拖动会变成选择或移动。"),
+		stuck: () => isMobileTouch()
+			? ko("Touch an empty area of the 3D view and drag with one finger.", "3D 화면의 빈 곳을 한 손가락으로 누른 채 끌어 보세요.", "单指按住 3D 画面空白处拖动。")
+			: ko("Press the key first and keep it down, then drag with the left button. Dragging without the key moves or selects things instead.",
+				"키를 먼저 누르고 떼지 않은 채 왼쪽 버튼으로 끌어야 합니다. 키 없이 끌면 회전이 아니라 선택이나 이동이 됩니다.",
+				"先按住这个键不松开，再用左键拖动。不按键拖动会变成选择或移动。"),
 	},
 	pick: {
 		stuck: () => ko("Click right on a face of the cube, inside the outline. You can also click Cube under Props in the Outliner on the left.",

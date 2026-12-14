@@ -7,6 +7,7 @@ export default [
 	{
 		ignores: [
 			"dist/**",
+			"android/**",
 			"node_modules/**",
 			"**/node_modules/**",
 			"public/**",
