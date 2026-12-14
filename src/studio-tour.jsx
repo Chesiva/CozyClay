@@ -13,6 +13,7 @@ import { NAV_KINDS, SIGNAL_KINDS, WALK_KEYS } from "./camera-tutorial-steps.jsx"
 import AgentDemo from "./demo-tutorial.jsx";
 import { noteGuideOpened, noteGuideStep } from "./guide-telemetry.js";
 import { ko } from "./locale.js";
+import { isMobileTouch } from "./mobile-env.js";
 import { useStudioShell } from "./shell/studio-shell-context.js";
 import { CHAPTERS, TOUR_STEPS, tourState } from "./studio-tour-steps.jsx";
 import Coachmark, { useTarget } from "./tour-coachmark.jsx";
@@ -28,7 +29,8 @@ import "./demo-tutorial.css";
 
 // how long a finished step shows its tick before the next one
 const ADVANCE_MS = 700;
-const CHAPTER_STEPS = Object.fromEntries(CHAPTERS.map((chapter) => [chapter.id, TOUR_STEPS.filter((step) => step.chapter === chapter.id)]));
+const ACTIVE_STEPS = isMobileTouch() ? TOUR_STEPS.filter((step) => step.id !== "fly" && step.id !== "walk") : TOUR_STEPS;
+const CHAPTER_STEPS = Object.fromEntries(CHAPTERS.map((chapter) => [chapter.id, ACTIVE_STEPS.filter((step) => step.chapter === chapter.id)]));
 
 /** The camera controls and the playground signals, kept for the whole tour (a key pressed early still counts). */
 function useTourRecord() {
@@ -99,7 +101,7 @@ export default function StudioTour({ onClose }) {
 	const host = useViewportHost(), shell = useStudioShell();
 	const record = useTourRecord(), connectOpen = useShown(".agent-login");
 	const [index, setIndex] = useState(0);
-	const step = TOUR_STEPS[index] ?? TOUR_STEPS[TOUR_STEPS.length - 1];
+	const step = ACTIVE_STEPS[index] ?? ACTIVE_STEPS[ACTIVE_STEPS.length - 1];
 	const playedThrough = usePlayedThrough(step.id === "play", Boolean(shell?.tlPlaying));
 	const now = tourState(shell, { ...record, connectOpen, playedThrough });
 	// the state when this step began: a step is judged against it, so a shot that was already there does not count
@@ -164,7 +166,7 @@ export default function StudioTour({ onClose }) {
 						<AgentDemo key={step.id} id={step.id} onDone={() => setIndex(index + 1)} />
 					) : (
 						<>
-							{cueKind && <div className="tour-card-figure"><GestureCue kind={cueKind} walked={record.walked} leaving={false} onLeft={() => {}} /></div>}
+							{cueKind && !isMobileTouch() && <div className="tour-card-figure"><GestureCue kind={cueKind} walked={record.walked} leaving={false} onLeft={() => {}} /></div>}
 							<p className="tour-card-body">
 								{found?.target?.label && <span className="tour-card-where">{found.target.label()}</span>}
 								{words?.act?.({ walked: record.walked, role }) ?? step.how?.({ walked: record.walked, role })}

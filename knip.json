@@ -3,11 +3,11 @@
 	"entry": ["test/**/*.mjs", "tools/**/*.mjs", "bin/**/*.mjs", "mcp/**/*.mjs", "workers/api/src/**/*.js", "workers/relay/src/**/*.js", "workers/api/scripts/**/*.mjs", "tools/lowvis/cube-*.js"],
 	"project": ["src/**", "bin/**", "mcp/**", "tools/**", "test/**", "workers/**"],
 	"includeEntryExports": true,
-	"ignore": ["dist/**", "**/node_modules/**", "mcp/runtime/**"],
+	"ignore": ["dist/**", "android/**", "**/node_modules/**", "mcp/runtime/**"],
 	"ignoreIssues": {
 		"src/lowvis/engine-simple/demos/*.js": ["exports"],
 		"tools/lowvis/cube-motion-spec.js": ["exports"],
 		"workers/relay/src/index.js": ["exports"]
 	},
-	"ignoreDependencies": ["onnxruntime-node"]
+	"ignoreDependencies": ["onnxruntime-node", "@capacitor/core", "@capacitor/cli", "@capacitor/android"]
 }

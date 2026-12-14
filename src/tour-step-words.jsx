@@ -3,6 +3,7 @@
 // done, and puts a name to anything new (a shot, the timeline, a rail). A step whose card points at several targets
 // in turn (rail, play) says them one at a time, by the target the card is on (`role`).
 import { ko } from "./locale.js";
+import { isMobileTouch } from "./mobile-env.js";
 import { ORBIT_KEY, UNDO_KEYS } from "./camera-tutorial-steps.jsx";
 
 const RAIL = {
@@ -83,25 +84,35 @@ export const STEP_WORDS = {
 			"W S 前后，A D 左右，Q E 下上。按过的键在图里会亮起。"),
 	},
 	dolly: {
-		act: () => ko(<>Over the 3D view, <b>roll the mouse wheel</b> (trackpad: two fingers up and down).</>, <>3D 화면 위에서 <b>마우스 휠을 굴려</b> 보세요(트랙패드는 두 손가락으로 위아래).</>, <>在 3D 画面上<b>滚动鼠标滚轮</b>（触控板：两指上下滑）。</>),
+		act: () => isMobileTouch()
+			? ko(<>In the 3D view, <b>pinch with two fingers</b> to zoom in and out (or drag with two fingers to pan).</>, <>3D 화면에서 <b>두 손가락으로 오므리거나 벌려</b> 확대·축소하세요.</>, <>在 3D 画面里<b>双指捏合</b>缩放（或双指拖动平移）。</>)
+			: ko(<>Over the 3D view, <b>roll the mouse wheel</b> (trackpad: two fingers up and down).</>, <>3D 화면 위에서 <b>마우스 휠을 굴려</b> 보세요(트랙패드는 두 손가락으로 위아래).</>, <>在 3D 画面上<b>滚动鼠标滚轮</b>（触控板：两指上下滑）。</>),
 		see: () => ko("The view moves closer and farther.", "화면이 가까워지고 멀어집니다.", "画面会拉近、推远。"),
 	},
 	orbit: {
-		act: () => ko(<>Hold <kbd>{ORBIT_KEY}</kbd> and <b>drag with the left button</b>.</>, <><kbd>{ORBIT_KEY}</kbd> 키를 누른 채 <b>마우스 왼쪽 버튼으로 끌어</b> 보세요.</>, <>按住 <kbd>{ORBIT_KEY}</kbd>，<b>用鼠标左键拖动</b>。</>),
+		act: () => isMobileTouch()
+			? ko(<>In the 3D view, <b>drag with one finger</b> to circle around.</>, <>3D 화면에서 <b>한 손가락으로 끌어</b> 주위를 돌아보세요.</>, <>在 3D 画面里<b>单指拖动</b>绕着旋转。</>)
+			: ko(<>Hold <kbd>{ORBIT_KEY}</kbd> and <b>drag with the left button</b>.</>, <><kbd>{ORBIT_KEY}</kbd> 키를 누른 채 <b>마우스 왼쪽 버튼으로 끌어</b> 보세요.</>, <>按住 <kbd>{ORBIT_KEY}</kbd>，<b>用鼠标左键拖动</b>。</>),
 		see: () => ko("The view circles around the cube, keeping it in the middle.", "큐브를 가운데 둔 채 그 둘레를 돕니다.", "视角以立方体为中心绕着它转。"),
 	},
 	pick: {
-		act: () => ko(<><b>Click the cube</b> in the outline.</>, <>테두리로 표시된 <b>큐브를 클릭</b>하세요.</>, <><b>点击</b>框出来的<b>立方体</b>。</>),
+		act: () => isMobileTouch()
+			? ko(<><b>Tap the cube</b> in the outline.</>, <>테두리로 표시된 <b>큐브를 탭</b>하세요.</>, <><b>轻点</b>框出来的<b>立方体</b>。</>)
+			: ko(<><b>Click the cube</b> in the outline.</>, <>테두리로 표시된 <b>큐브를 클릭</b>하세요.</>, <><b>点击</b>框出来的<b>立方体</b>。</>),
 		see: () => ko("It is selected: it lights up in the list of everything in the scene (the Outliner, left), and its settings open on the right.",
 			"큐브가 선택됩니다. 왼쪽의 장면 목록(아웃라이너)에 표시되고, 오른쪽에 큐브 설정이 열립니다.",
 			"立方体被选中：左边的场景列表（大纲）里会高亮，右边打开它的设置。"),
 	},
 	move: {
 		act: () => ko(<>Press one of the <b>colored arrows</b> on the cube and drag.</>, <>큐브에 생긴 <b>색깔 화살표</b> 하나를 누른 채 끌어 보세요.</>, <>按住立方体上的一个<b>彩色箭头</b>拖动。</>),
-		see: () => ko(<>The cube slides that way. <kbd>{UNDO_KEYS}</kbd> undoes it.</>, <>큐브가 그 화살표 방향으로 움직입니다. 되돌리려면 <kbd>{UNDO_KEYS}</kbd>.</>, <>立方体会朝那个方向移动。<kbd>{UNDO_KEYS}</kbd> 撤销。</>),
+		see: () => isMobileTouch()
+			? ko("The cube slides that way. Use Edit › Undo if needed.", "큐브가 그 화살표 방향으로 움직입니다.", "立方体会朝那个方向移动。")
+			: ko(<>The cube slides that way. <kbd>{UNDO_KEYS}</kbd> undoes it.</>, <>큐브가 그 화살표 방향으로 움직입니다. 되돌리려면 <kbd>{UNDO_KEYS}</kbd>.</>, <>立方体会朝那个方向移动。<kbd>{UNDO_KEYS}</kbd> 撤销。</>),
 	},
 	"camera-mode": {
-		act: () => ko(<>Click the <b>film camera icon</b> at the top middle of the 3D view (or press <kbd>3</kbd>).</>, <>3D 화면 위쪽 가운데의 <b>영상 카메라 아이콘</b>을 누르세요(키보드 <kbd>3</kbd>).</>, <>点击 3D 画面上方中间的<b>摄像机图标</b>（或按 <kbd>3</kbd>）。</>),
+		act: () => isMobileTouch()
+			? ko(<>Tap the <b>film camera icon</b> at the top of the 3D view.</>, <>3D 화면 위쪽의 <b>영상 카메라 아이콘</b>을 탭하세요.</>, <>轻点 3D 画面上方的<b>摄像机图标</b>。</>)
+			: ko(<>Click the <b>film camera icon</b> at the top middle of the 3D view (or press <kbd>3</kbd>).</>, <>3D 화면 위쪽 가운데의 <b>영상 카메라 아이콘</b>을 누르세요(키보드 <kbd>3</kbd>).</>, <>点击 3D 画面上方中间的<b>摄像机图标</b>（或按 <kbd>3</kbd>）。</>),
 		see: () => ko("The Studio switches to filming. From here on you set up the camera that shoots the scene.", "촬영 화면으로 바뀝니다. 여기서부터는 장면을 찍을 카메라를 세팅합니다.", "切换到拍摄模式。从这里开始布置拍场景的摄影机。"),
 	},
 	shot: {
@@ -112,14 +123,18 @@ export const STEP_WORDS = {
 	},
 	look: {
 		act: () => ko(<>Click <b>Look through</b> (eye icon) under the small picture, bottom right.</>, <>오른쪽 아래 작은 화면 밑의 <b>샷 시점</b>(눈 아이콘)을 누르세요.</>, <>点击右下角小画面下方的 <b>镜头视角</b>（眼睛图标）。</>),
-		see: () => ko(<>The big view shows what your new camera sees. At the first frame the person may still be indoors: they come out when it plays. <kbd>Esc</kbd> goes back.</>,
-			<>큰 화면이 방금 만든 카메라가 보는 그림으로 바뀝니다. 첫 장면이라 사람이 아직 안 보일 수 있습니다. 재생하면 나옵니다. <kbd>Esc</kbd>로 돌아옵니다.</>,
-			<>大画面显示新摄影机看到的画面。第一帧人物可能还在屋里，播放时就会出来。按 <kbd>Esc</kbd> 返回。</>),
+		see: () => isMobileTouch()
+			? ko("The big view shows what your new camera sees. Tap Look through again to go back.", "큰 화면이 방금 만든 카메라가 보는 그림으로 바뀝니다.", "大画面显示新摄影机看到的画面。")
+			: ko(<>The big view shows what your new camera sees. At the first frame the person may still be indoors: they come out when it plays. <kbd>Esc</kbd> goes back.</>,
+				<>큰 화면이 방금 만든 카메라가 보는 그림으로 바뀝니다. 첫 장면이라 사람이 아직 안 보일 수 있습니다. 재생하면 나옵니다. <kbd>Esc</kbd>로 돌아옵니다.</>,
+				<>大画面显示新摄影机看到的画面。第一帧人物可能还在屋里，播放时就会出来。按 <kbd>Esc</kbd> 返回。</>),
 	},
 	lens: {
-		act: () => ko(<>Press the <b>mm</b> number (ringed) and drag left or right. Or point at it: <b>&lt; &gt;</b> arrows appear on its sides to click.</>,
-			<>링으로 표시된 <b>mm</b> 숫자를 누른 채 좌우로 끌어 보세요. 숫자에 마우스를 올리면 양옆에 <b>&lt; &gt;</b>가 나타나 눌러도 됩니다.</>,
-			<>按住圆圈标出的 <b>mm</b> 数字左右拖动。或把鼠标放上去：两边会出现 <b>&lt; &gt;</b> 可以点。</>),
+		act: () => isMobileTouch()
+			? ko(<>Touch the <b>mm</b> pill and drag left or right.</>, <><b>mm</b> 숫자를 누른 채 좌우로 끌어 보세요.</>, <>按住 <b>mm</b> 数字左右拖动。</>)
+			: ko(<>Press the <b>mm</b> number (ringed) and drag left or right. Or point at it: <b>&lt; &gt;</b> arrows appear on its sides to click.</>,
+				<>링으로 표시된 <b>mm</b> 숫자를 누른 채 좌우로 끌어 보세요. 숫자에 마우스를 올리면 양옆에 <b>&lt; &gt;</b>가 나타나 눌러도 됩니다.</>,
+				<>按住圆圈标出的 <b>mm</b> 数字左右拖动。或把鼠标放上去：两边会出现 <b>&lt; &gt;</b> 可以点。</>),
 		see: () => ko("That is the lens. A bigger number zooms in, a smaller one shows more. The picture changes right away.", "이 숫자가 렌즈입니다. 크면 당겨 찍히고, 작으면 넓게 찍힙니다. 화면이 바로 바뀝니다.", "这个数字就是镜头焦距。数字大拍得近，数字小拍得广。画面会马上变化。"),
 	},
 	aspect: {
