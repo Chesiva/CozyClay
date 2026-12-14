@@ -39,7 +39,7 @@ const TaskBoard = lazy(() => import("./TaskBoard.jsx"));
 import { AgentProgressCard } from "./AgentProgressCard.jsx";
 import { LoginPanel } from "./LoginPanel.jsx"; import { PickedModelCheck } from "./ConnectCheck.jsx"; import { checkPickedModel } from "./connect-check.js";
 import { ConfirmCard, PausedCard, SigningInCard } from "./AgentWaitCards.jsx";
-import { OfflineCard } from "./AgentOfflineCard.jsx";
+import { OfflineCard } from "./AgentOfflineCard.jsx"; import { isMobileTouch } from "../mobile-env.js"; import MobileGeminiAgent from "./MobileGeminiAgent.jsx";
 import { SIGN_IN_FAILURE_COPY, otherProviderModel, providerLabel } from "./agent-provider-help.js";
 import { TurnSteps } from "./AgentTurnSteps.jsx";
 import { PlanCard } from "./AgentPlanCard.jsx";
@@ -871,7 +871,7 @@ export default function AgentPanel({
 				<button type="button" className="agent-ghost-button agent-use-key" onClick={() => openProviderKeys("signed_out")}>Log in with another provider</button>
 			</div>}
 
-			{authState === "offline" && <OfflineCard probing={probing} onRetry={retryServer} />}
+			{authState === "offline" && (isMobileTouch() ? <MobileGeminiAgent /> : <OfflineCard probing={probing} onRetry={retryServer} />)}
 
 			{authState === "signing-in" && <SigningInCard account={account} onCancel={cancelSignIn} onWaitEnded={refreshProviderState} />}
 
