@@ -92,6 +92,7 @@ export function installTouchCamera({ element, camRef, look, pivotRef, cameraLock
 			cam.position.addScaledVector(up, dy * PAN_SENS * distance);
 			cam.position.addScaledVector(forwardFrom(look.current.yaw, look.current.pitch), ddist * PINCH_DOLLY_SENS);
 			cam.position.y = Math.max(cam.position.y, 0.12);
+			if (Math.abs(ddist) > 1.5) announceNav("dolly");
 			onCameraChange.current?.();
 			scheduleInvalidate();
 			return;
