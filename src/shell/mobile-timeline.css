@@ -1,0 +1,76 @@
+/* Mobile timeline & landscape phone adaptations. */
+
+@media (max-width: 600px) {
+	.app[data-shell="glass"]:not([data-embed-mode]) .v2-sequencer {
+		--tl-track-tree-width: 132px;
+		--tl-ruler-height: 30px;
+	}
+	.app[data-shell="glass"]:not([data-embed-mode]) .v2-sequencer .tl-track-label,
+	.app[data-shell="glass"]:not([data-embed-mode]) .v2-sequencer .tl-ruler-label {
+		padding: 0 6px;
+		font-size: 11px;
+	}
+	.app[data-shell="glass"]:not([data-embed-mode]) .v2-sequencer .tl-shot-empty {
+		min-width: 0;
+		max-width: 100%;
+		white-space: normal;
+		line-height: 1.25;
+		padding: 0 8px;
+		font-size: 11px;
+	}
+	.app[data-shell="glass"]:not([data-embed-mode]) .v2-sequencer :is(.tl-play, .tl-step) {
+		min-width: 36px;
+		min-height: 36px;
+	}
+	.app[data-shell="glass"]:not([data-embed-mode]) .v2-sequencer .tl-fix-key {
+		width: 24px;
+		height: 24px;
+	}
+	.app[data-shell="glass"]:not([data-embed-mode]) .dock-shot-ratios button {
+		min-height: 32px;
+		font-size: 12px;
+	}
+}
+
+@media (max-width: 920px) and (max-height: 460px) {
+	.app[data-shell="glass"]:not([data-embed-mode]) {
+		--shell-bar-h: 32px;
+		--shell-dock: min(170px, 44dvh);
+		--shell-panel-height: min(200px, 52dvh);
+		--shot-pic-w: 0px;
+		--shot-pic-h: 0px;
+	}
+	.app[data-shell="glass"][data-dock-collapsed]:not([data-embed-mode]) {
+		--shell-dock: 44px;
+	}
+	.app[data-shell="glass"]:not([data-embed-mode]) .dock-mobile-toggle {
+		position: absolute;
+		top: 4px;
+		right: 8px;
+		z-index: 4;
+		display: inline-flex;
+		align-items: center;
+		justify-content: center;
+		width: 34px;
+		height: 34px;
+		border: 0;
+		border-radius: 17px;
+		background: var(--surface-raised);
+		color: var(--text-1);
+		cursor: pointer;
+	}
+	.app[data-shell="glass"][data-dock-collapsed]:not([data-embed-mode]) .bottom-window.v2-dock {
+		display: flex;
+		align-items: center;
+		padding: 0 8px;
+	}
+	.app[data-shell="glass"][data-dock-collapsed]:not([data-embed-mode]) .bottom-window.v2-dock > :is(.bottom-timeline, .studio-library, .dock-shot-card) {
+		display: none;
+	}
+	.app[data-shell="glass"]:not([data-embed-mode]) .dock-shot-frame {
+		display: none;
+	}
+	.app[data-shell="glass"]:not([data-embed-mode]) .vp-overlay-rail {
+		max-height: calc(100dvh - var(--shell-center-bottom) - 16px);
+	}
+}

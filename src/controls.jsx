@@ -1,6 +1,7 @@
 import { useEffect, useRef } from "react";
 import { useFrame, useThree } from "@react-three/fiber";
 import * as THREE from "three";
+import { installTouchCamera } from "./touch-camera.js";
 import { noteCameraGesture } from "./thrash-friction.js"; import { announceNav } from "./nav-signal.js"; import { stepFlySpeed } from "./fly-speed.js";
 
 const MOVE_SPEED = 2.6; // metres per second
@@ -216,8 +217,6 @@ export function FlyControls({ enabled, cameraLocked = false, camRef, look, getPi
 			announceNav(kind); scheduleInvalidate();
 		};
 
-		/** the point Alt-drag turns around: the caller's selection, or a point
-		 * a few metres down the lens when there is nothing selected */
 		const resolvePivot = (cam) => {
 			const supplied = pivotRef.current?.();
 			if (supplied) return new THREE.Vector3(supplied.x, supplied.y, supplied.z);
@@ -304,7 +303,6 @@ export function FlyControls({ enabled, cameraLocked = false, camRef, look, getPi
 			announceNav("dolly"); cameraChangeRef.current?.();
 		};
 
-		// A right-drag is navigation, so the browser menu must not interrupt it.
 		const onContextMenu = (e) => e.preventDefault();
 
 		window.addEventListener("keydown", onKeyDown);
@@ -323,7 +321,9 @@ export function FlyControls({ enabled, cameraLocked = false, camRef, look, getPi
 		document.addEventListener("pointerlockerror", onPointerLockError);
 		// Alt-tabbing away mid-fly must not leave keys stuck down.
 		window.addEventListener("blur", endGesture);
+		const disposeTouch = installTouchCamera({ element, camRef, look, pivotRef, cameraLocked, announceNav, onCameraChange: cameraChangeRef, scheduleInvalidate });
 		return () => {
+			disposeTouch();
 			const ownedLock = gesture.current || lockPending; keys.current.clear();
 			if (invalidateRaf.current) {
 				cancelAnimationFrame(invalidateRaf.current);
